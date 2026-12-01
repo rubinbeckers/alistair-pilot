@@ -1,0 +1,4 @@
+{
+  "integrationBranch": "develop",
+  "backlog": { "provider": "file" }
+}
