@@ -1,0 +1,73 @@
+# Design system
+
+This file is the design system the whole app is built against. Every story
+reads it at gates 1 to 3, and functional documents, scenarios, ADRs,
+prototypes and UI work follow it. It is permanent and app-wide.
+
+**UI:** web
+
+**Tokens:** `docs/permanent/design/design.css` is the only source of colours,
+fonts, type scale, spacing, radius, shadow and motion: tokens in `:root`
+(theme overrides under `:root[…]` selectors), and component classes that use
+only `var(--…)`. A value that is missing becomes a token there first.
+Pages load the Space Grotesk font (weights 500 and 700) themselves; the
+specimen uses Google Fonts, and how the app serves it is a gate-3 decision.
+
+The look is "Poster" in Bewire's colours. It's neo-brutalist, with thick
+navy outlines, hard offset shadows, flat colour fills (cyan, red and cool
+grey), Space Grotesk, and controls that lift on hover and sink when
+pressed. It has light and dark themes, follows the system setting, and can
+be overridden with `data-theme` on `<html>`.
+
+## Components
+
+- **Key** — digit, function, operator, equals, wide; default, hover (lift and warmer fill), pressed (sinks flat), focus, operator selected (`aria-pressed="true"`, inverted), disabled
+- **Display** — expression line, result; default, long result (wraps), error (plain-words message replacing the result)
+- **Panel** — outlined container with hard shadow and an optional uppercase title
+- **Button** — primary (cyan), secondary, danger (red); default, hover (lift), pressed, focus, disabled, busy (`aria-busy`)
+- **TextField** — label, input, hint; default, hover, focus, invalid (error replaces hint), disabled
+- **List** — rows with ink rules; filled, row hover (actionable rows), empty, loading (skeleton rows)
+- **Notice** — inline status; info, error (with one recovery action)
+- **Dialog** — modal with backdrop, title, body, actions; used to confirm destructive actions
+
+## Rules
+
+- The calculator is the page: one centred Panel no wider than 22.5rem, the Display on top and the 4-column keypad below it. Secondary blocks, such as history, stack below it on narrow screens and sit beside it on wide ones.
+- Roomy density: keys are at least 64px and square, with `--space-3` between them. The keypad never scrolls.
+- Hover effects only apply on devices that hover (`@media (hover: hover)`). Under `prefers-reduced-motion`, hover changes colour only.
+- Bright fills (cyan, red, grey) always carry dark text (`--color-on-bright`), never white. Key and Button labels are bold.
+- Forms: the label goes above the field, with the hint below it. An error replaces the hint, says how to fix the problem, and appears when the user submits or leaves the field.
+- Lists show all four states. The empty state is one plain sentence. Loading uses skeleton rows, not spinners. An error uses a Notice with a single recovery action.
+- Destructive actions ask for confirmation in a Dialog. The title is a question, the body says what will be lost, and Cancel comes first.
+- Every value comes from a token. A new colour, size or shadow is added to `design.css` first.
+
+## Reference screen
+
+`docs/permanent/design/specimen.html`. When unsure how something should look,
+match it. Once a real screen embodies the system, name its route here too.
+
+**Voice:** Short, plain and friendly. Use sentence case for text and uppercase only for panel and dialog titles. Buttons are verbs ("Clear history"), not "OK". Errors say what happened and what to do, without blame or codes ("Can't divide by zero").
+
+**Accessibility:** WCAG 2.2 AA: 4.5:1 contrast for text and 3:1 for large text and control outlines in both themes. A visible 3px focus ring on everything focusable. Targets of at least 44px, and 64px for keys. The whole calculator works from the keyboard (digits, operators, Enter for =, Escape to clear, Backspace to delete), and results are announced to screen readers.
+
+**Provenance:** Built from scratch with the user on 2026-12-01. Of three directions (Gumdrop, Poster, Clay), the user chose Poster and asked for hover effects. Colours are taken from bewire.be's theme stylesheet (navy #232D3B, cyan #00D4DB, red #FF3333, grey #C5CBD6, deep teal #004650). The references stay outside the repository.
+
+## Testability Contract
+
+What acceptance tests bind to instead of the implementation. A test can only
+rely on what is named here.
+
+- **`data-testid` convention:** `<surface>.<element>` in kebab-case, with a
+  further `.<qualifier>` for repeated elements, such as `calculator.result`
+  or `calculator.key.7`. Every input, button, key, status or error region,
+  and every display region a test reads needs one.
+- **Routes:** _added by the stories that create screens._
+- **Non-UI interfaces:** none.
+
+List each screen's or command's test ids and route under its own
+`### <surface>` heading, in alphabetical order. Parallel stories each add a
+surface, and separate sorted sections merge without conflicts where one shared
+list would conflict on every story.
+
+When a test needs an element or route that isn't listed, the gap is closed
+here, in the story that needs it, rather than worked around in the test.
