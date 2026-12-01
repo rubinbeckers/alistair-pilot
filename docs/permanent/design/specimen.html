@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Specimen</title>
+  <!-- The app's reference screen before the app exists. One
+       <section data-component> per component in design.md's ## Components
+       list, plus the key patterns. Every value comes from design.css.
+       Prototypes copy their markup from here. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="design.css">
+  <style>
+    main { max-width: 60rem; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-12); }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+    h1 { text-transform: uppercase; letter-spacing: var(--tracking-caps); margin: 0; }
+    section { margin-top: var(--space-12); }
+    section > h2 { font-size: var(--text-lg); text-transform: uppercase; letter-spacing: var(--tracking-caps); margin: 0 0 var(--space-2); }
+    section > p { color: var(--color-text-muted); margin: 0 0 var(--space-6); max-width: 40rem; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: flex-start; }
+    .stack { display: grid; gap: var(--space-4); }
+    .calc { width: min(22.5rem, 100%); display: grid; gap: var(--space-5); }
+    .col { width: min(22.5rem, 100%); }
+    .caption { font-size: var(--text-sm); color: var(--color-text-muted); margin: var(--space-2) 0 0; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Calculator · Specimen</h1>
+    <button class="btn" type="button" data-testid="specimen.theme-toggle" onclick="flipTheme()">Light / dark</button>
+  </div>
+
+  <section data-component="Key">
+    <h2>Key</h2>
+    <p>Hover lifts a key toward the pointer and warms its colour. Pressing it sinks it flat. Variants: digit, function, operator, equals, wide. An operator that's waiting for its second number shows as selected (inverted). A key can also be disabled.</p>
+    <div class="row">
+      <div class="calc panel" aria-label="Calculator">
+        <div class="display" data-testid="calculator.display">
+          <div class="display__expr" data-testid="calculator.expression">1,250 +</div>
+          <div class="display__result" data-testid="calculator.result">34.5</div>
+        </div>
+        <div class="keypad">
+          <button class="key key--fn" type="button">AC</button>
+          <button class="key key--fn" type="button">±</button>
+          <button class="key key--fn" type="button">%</button>
+          <button class="key key--op" type="button" aria-pressed="false">÷</button>
+          <button class="key" type="button">7</button>
+          <button class="key" type="button">8</button>
+          <button class="key" type="button">9</button>
+          <button class="key key--op" type="button" aria-pressed="false">×</button>
+          <button class="key" type="button">4</button>
+          <button class="key" type="button">5</button>
+          <button class="key" type="button">6</button>
+          <button class="key key--op" type="button" aria-pressed="false">−</button>
+          <button class="key" type="button">1</button>
+          <button class="key" type="button">2</button>
+          <button class="key" type="button">3</button>
+          <button class="key key--op" type="button" aria-pressed="true">+</button>
+          <button class="key key--wide" type="button">0</button>
+          <button class="key" type="button">.</button>
+          <button class="key key--eq" type="button">=</button>
+        </div>
+      </div>
+      <div class="col stack">
+        <div class="keypad">
+          <button class="key" type="button">7</button>
+          <button class="key is-pressed" type="button">8</button>
+          <button class="key" type="button" disabled>9</button>
+          <button class="key key--op" type="button" aria-pressed="true">×</button>
+        </div>
+        <p class="caption">Default, pressed, disabled, operator selected. Hover over any key to see the lift.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="Display">
+    <h2>Display</h2>
+    <p>An inverted screen. The expression is muted on top and the result is large below it, in tabular figures. Long results wrap. Errors replace the result in plain words.</p>
+    <div class="row">
+      <div class="col display">
+        <div class="display__expr">1,250 + 34.5 =</div>
+        <div class="display__result">1,284.5</div>
+      </div>
+      <div class="col display">
+        <div class="display__expr"></div>
+        <div class="display__result">98,765,432,109,876</div>
+      </div>
+      <div class="col display display--error" role="alert">
+        <div class="display__expr">8 ÷ 0</div>
+        <div class="display__result">Can't divide by zero</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="Panel">
+    <h2>Panel</h2>
+    <p>The outlined container with a hard shadow. It holds the calculator body and any secondary block, such as history or settings.</p>
+    <div class="col panel">
+      <h3 class="panel__title">History</h3>
+      <p>A panel groups one block of related content.</p>
+    </div>
+  </section>
+
+  <section data-component="Button">
+    <h2>Button</h2>
+    <p>For actions outside the keypad. Primary is cyan, secondary is plain and danger is red. It lifts on hover and sinks when pressed.</p>
+    <div class="row">
+      <button class="btn btn--primary" type="button">Save</button>
+      <button class="btn" type="button">Cancel</button>
+      <button class="btn btn--danger" type="button">Clear history</button>
+      <button class="btn" type="button" disabled>Disabled</button>
+      <button class="btn btn--primary" type="button" aria-busy="true">Saving</button>
+    </div>
+  </section>
+
+  <section data-component="TextField">
+    <h2>TextField</h2>
+    <p>Form pattern: a label above the input, a hint below it, and an error that replaces the hint. Actions sit after the fields, with the primary one first.</p>
+    <form class="col stack" onsubmit="return false">
+      <div class="field">
+        <label class="field__label" for="decimals">Decimal places</label>
+        <input class="field__input" id="decimals" type="number" value="2">
+        <span class="field__hint">From 0 to 10.</span>
+      </div>
+      <div class="field">
+        <label class="field__label" for="label">Label</label>
+        <input class="field__input" id="label" value="Groceries ++" aria-invalid="true" aria-describedby="label-err">
+        <span class="field__error" id="label-err">Use letters, digits and spaces only.</span>
+      </div>
+      <div class="row">
+        <button class="btn btn--primary" type="submit">Save</button>
+        <button class="btn" type="button">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section data-component="List">
+    <h2>List</h2>
+    <p>List pattern, shown as history: rows separated by ink rules, with a hover tint on rows you can act on. It has three more states: empty, loading and error.</p>
+    <div class="row">
+      <div class="col">
+        <ul class="list">
+          <li class="list__item list__item--action"><span class="list__muted">1,250 + 34.5</span><strong>1,284.5</strong></li>
+          <li class="list__item list__item--action"><span class="list__muted">12 × 7</span><strong>84</strong></li>
+          <li class="list__item list__item--action"><span class="list__muted">100 − 37</span><strong>63</strong></li>
+        </ul>
+        <p class="caption">Filled</p>
+      </div>
+      <div class="col">
+        <ul class="list"><li class="list__empty">No calculations yet.</li></ul>
+        <p class="caption">Empty</p>
+      </div>
+      <div class="col">
+        <ul class="list" aria-busy="true">
+          <li class="list__skeleton"></li><li class="list__skeleton"></li><li class="list__skeleton"></li>
+        </ul>
+        <p class="caption">Loading</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="Notice">
+    <h2>Notice</h2>
+    <p>An inline status message. The error variant says what failed and offers one way out.</p>
+    <div class="col stack">
+      <div class="notice" role="status">History saved on this device.</div>
+      <div class="notice notice--error" role="alert">
+        <span>Couldn't load history.</span>
+        <button class="btn" type="button">Try again</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-component="Dialog">
+    <h2>Dialog</h2>
+    <p>For confirming destructive actions. The title asks a question and the body says what will happen. Cancel comes first and the destructive action last.</p>
+    <button class="btn btn--danger" type="button" onclick="document.getElementById('confirm').showModal()">Clear history</button>
+    <dialog class="dialog" id="confirm" aria-labelledby="confirm-title">
+      <h3 class="dialog__title" id="confirm-title">Clear history?</h3>
+      <p>This removes all 3 saved calculations. You can't undo it.</p>
+      <form method="dialog" class="dialog__actions">
+        <button class="btn" value="cancel">Cancel</button>
+        <button class="btn btn--danger" value="clear">Clear history</button>
+      </form>
+    </dialog>
+  </section>
+</main>
+<script>
+  function flipTheme() {
+    const r = document.documentElement;
+    const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    r.dataset.theme = dark ? "light" : "dark";
+  }
+</script>
+</body>
+</html>
