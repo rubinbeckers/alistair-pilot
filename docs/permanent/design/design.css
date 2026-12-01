@@ -230,6 +230,9 @@ body {
   color: var(--color-accent);
 }
 .keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .key { min-height: var(--target-control); aspect-ratio: auto; }
+}
 
 /* Display */
 .display {

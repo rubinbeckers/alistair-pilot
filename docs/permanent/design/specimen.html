@@ -33,7 +33,7 @@
 
   <section data-component="Key">
     <h2>Key</h2>
-    <p>Hover lifts a key toward the pointer and warms its colour. Pressing it sinks it flat. Variants: digit, function, operator, equals, wide. An operator that's waiting for its second number shows as selected (inverted). A key can also be disabled.</p>
+    <p>Hover lifts a key toward the pointer and warms its colour. Pressing it sinks it flat. Variants: digit, function (clear, delete, sign, percent), operator, equals. An operator that's waiting for its second number shows as selected (inverted). A key can also be disabled.</p>
     <div class="row">
       <div class="calc panel" aria-label="Calculator">
         <div class="display" data-testid="calculator.display">
@@ -41,25 +41,26 @@
           <div class="display__result" data-testid="calculator.result">34.5</div>
         </div>
         <div class="keypad">
-          <button class="key key--fn" type="button">AC</button>
-          <button class="key key--fn" type="button">±</button>
-          <button class="key key--fn" type="button">%</button>
-          <button class="key key--op" type="button" aria-pressed="false">÷</button>
-          <button class="key" type="button">7</button>
-          <button class="key" type="button">8</button>
-          <button class="key" type="button">9</button>
-          <button class="key key--op" type="button" aria-pressed="false">×</button>
-          <button class="key" type="button">4</button>
-          <button class="key" type="button">5</button>
-          <button class="key" type="button">6</button>
-          <button class="key key--op" type="button" aria-pressed="false">−</button>
-          <button class="key" type="button">1</button>
-          <button class="key" type="button">2</button>
-          <button class="key" type="button">3</button>
-          <button class="key key--op" type="button" aria-pressed="true">+</button>
-          <button class="key key--wide" type="button">0</button>
-          <button class="key" type="button">.</button>
-          <button class="key key--eq" type="button">=</button>
+          <button class="key key--fn" type="button" aria-label="clear">AC</button>
+          <button class="key key--fn" type="button" aria-label="delete">⌫</button>
+          <button class="key key--fn" type="button" aria-label="percent">%</button>
+          <button class="key key--op" type="button" aria-label="divide" aria-pressed="false">÷</button>
+          <button class="key" type="button" aria-label="7">7</button>
+          <button class="key" type="button" aria-label="8">8</button>
+          <button class="key" type="button" aria-label="9">9</button>
+          <button class="key key--op" type="button" aria-label="multiply" aria-pressed="false">×</button>
+          <button class="key" type="button" aria-label="4">4</button>
+          <button class="key" type="button" aria-label="5">5</button>
+          <button class="key" type="button" aria-label="6">6</button>
+          <button class="key key--op" type="button" aria-label="minus" aria-pressed="false">−</button>
+          <button class="key" type="button" aria-label="1">1</button>
+          <button class="key" type="button" aria-label="2">2</button>
+          <button class="key" type="button" aria-label="3">3</button>
+          <button class="key key--op" type="button" aria-label="plus" aria-pressed="true">+</button>
+          <button class="key key--fn" type="button" aria-label="plus or minus">±</button>
+          <button class="key" type="button" aria-label="0">0</button>
+          <button class="key" type="button" aria-label=".">.</button>
+          <button class="key key--eq" type="button" aria-label="equals">=</button>
         </div>
       </div>
       <div class="col stack">

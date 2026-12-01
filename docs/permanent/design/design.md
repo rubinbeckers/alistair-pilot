@@ -21,7 +21,7 @@ be overridden with `data-theme` on `<html>`.
 
 ## Components
 
-- **Key** — digit, function, operator, equals, wide; default, hover (lift and warmer fill), pressed (sinks flat), focus, operator selected (`aria-pressed="true"`, inverted), disabled
+- **Key** — digit, function (clear, delete, sign, percent), operator, equals; default, hover (lift and warmer fill), pressed (sinks flat, also shown briefly when the matching keyboard key is typed), focus, operator selected (aria-pressed="true", inverted), disabled
 - **Display** — expression line, result; default, long result (wraps), error (plain-words message replacing the result)
 - **Panel** — outlined container with hard shadow and an optional uppercase title
 - **Button** — primary (cyan), secondary, danger (red); default, hover (lift), pressed, focus, disabled, busy (`aria-busy`)
@@ -32,8 +32,8 @@ be overridden with `data-theme` on `<html>`.
 
 ## Rules
 
-- The calculator is the page: one centred Panel no wider than 22.5rem, the Display on top and the 4-column keypad below it. Secondary blocks, such as history, stack below it on narrow screens and sit beside it on wide ones.
-- Roomy density: keys are at least 64px and square, with `--space-3` between them. The keypad never scrolls.
+- The calculator is the page: one centred Panel no wider than 22.5rem, with the Display on top and a 5 × 4 keypad below it (AC ⌫ % ÷ / 7 8 9 × / 4 5 6 − / 1 2 3 + / ± 0 . =). On short, wide screens (landscape, height under 520px), the Display sits to the left of the keypad instead. Secondary blocks, such as history, stack below the calculator on narrow screens and sit beside it on wide ones.
+- Roomy density: keys are square and at least 64px, with --space-3 between them. On short, wide screens they may shrink to 44px (--target-control) and lose their square shape. The keypad never scrolls.
 - Hover effects only apply on devices that hover (`@media (hover: hover)`). Under `prefers-reduced-motion`, hover changes colour only.
 - Bright fills (cyan, red, grey) always carry dark text (`--color-on-bright`), never white. Key and Button labels are bold.
 - Forms: the label goes above the field, with the hint below it. An error replaces the hint, says how to fix the problem, and appears when the user submits or leaves the field.
@@ -61,7 +61,7 @@ rely on what is named here.
   further `.<qualifier>` for repeated elements, such as `calculator.result`
   or `calculator.key.7`. Every input, button, key, status or error region,
   and every display region a test reads needs one.
-- **Routes:** _added by the stories that create screens._
+- **Routes:** `/` — the calculator (see `### calculator`)
 - **Non-UI interfaces:** none.
 
 List each screen's or command's test ids and route under its own
@@ -71,3 +71,15 @@ list would conflict on every story.
 
 When a test needs an element or route that isn't listed, the gap is closed
 here, in the story that needs it, rather than worked around in the test.
+
+### calculator
+
+Route `/`. One screen.
+
+- `calculator.display`: the Display region.
+- `calculator.expression`: the expression line. It is empty when nothing has been entered.
+- `calculator.result`: the large number, or the error message.
+- `calculator.key.<name>`: each key. The names are `0` to `9`, `decimal`, `plus`, `minus`, `multiply`, `divide`, `equals`, `percent`, `sign`, `delete` and `clear`. The accessible names are the spoken names in `accessibility.key-names`.
+- The selected operator key has `aria-pressed="true"`. Every other operator key has `aria-pressed="false"`.
+- A key typed on the keyboard has `data-pressed="true"` for 150 ms.
+- `calculator.announcer`: the polite live region (`role="status"`) that holds each new result or message.
