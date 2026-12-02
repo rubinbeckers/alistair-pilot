@@ -54,3 +54,14 @@ problem, what we did about it, and a suggested fix.
 - **When:** the acceptance tester reported `[static] OK` at step 2, and `check-pr --graduate` failed the static scenario mapping at the story review.
 - **What happened:** the tester wrote outline tests in a loop, naming them `` `[scn:${slug}] …` ``, so no literal marker exists in the source. At step 2 every scenario was tagged `@scn-pending:`, which the static check doesn't require, so it reported OK. After graduation flipped the tags to `@scn:`, the same check failed for 9 outline scenarios. Meanwhile the JUnit check showed all 44 scenarios passing. The problem was in place from step 2, but it surfaced only after all seven tasks were done.
 - **Suggested fix:** have the static check also require literal markers for the `@scn-pending:` tags the current story claims, so the tester gets the failure while it is still writing tests. The writing-acceptance-tests skill should also say that markers must be literal strings, not built from templates.
+
+## 9. `story.mjs watch` exits non-zero on the normal draft outcome, and auto-merge depends on a setting nobody prompts for
+
+- **When:** gate 6 of `basic-calculator`.
+- **What happened:**
+  - `watch` on the draft pull request ended with `WAITING: … clean and still a draft`, the expected outcome, but with exit code 3. The harness reported the background job as "failed", and the controller had to read the output to find all checks green.
+  - `pr --ready` then reported `AUTO-MERGE: unavailable` because `develop` had no required status check. The wiring ADR defers that check "until the CI jobs exist", and gate 3 lists it as an "at delivery" repository setting. But nothing in delivering asks for it before `pr --ready`, so the first story always falls back to `watch --merge`.
+- **Suggested fix:**
+  - Exit 0 on `WAITING` for a draft, or document the exit codes so callers can tell waiting from failure.
+  - In delivering, when the integration branch has no required check but the story's CI workflow has just reported `ci-ok`, offer to add the required check (with the owner's go-ahead) before `pr --ready`.
+- **Note:** this finding was written after the story's approved commit and merged separately, so the commit the owner approved stayed the one that merged.
