@@ -30,3 +30,21 @@ problem, what we did about it, and a suggested fix.
 - **When:** the context blocks for planning and implementing, after `architectural.md` was approved with a Config fragment.
 - **What happened:** the toolchain note stays until apply merges the fragment at setup. Planning and implementing are told the toolchain isn't decided while the approved architecture decides it.
 - **Suggested fix:** when the current story's approved `architectural.md` sets `commands.test` and `commands.lint`, report `TOOLCHAIN: decided in this story's architectural.md, merged at setup`.
+
+## 5. Subagents return their reports inline instead of writing the report file
+
+- **When:** the acceptance tester and the Task 1 implementer, both given a report path in their dispatch.
+- **What happened:** both returned their report as the hand-back message and wrote no file. Each said its instructions told it to return findings directly ("per the Write-report rule"). The task reviewer and the ledger expect the report at the given path, so the controller had to transcribe it. That spends the controller's context, which the implementing skill tries to protect, and it risks paraphrasing the report.
+- **Suggested fix:** make the agent definitions and the harness's hand-back convention agree. Either the agents write the file and hand back only its path and status line, or the skill accepts the hand-back as the report and `story.mjs` saves it.
+
+## 6. The acceptance tester is dispatched before the acceptance toolchain exists
+
+- **When:** step 2 of implementing, on a story that introduces the stack.
+- **What happened:** the tester wrote all 44 tests without being able to run them even once, because `@playwright/test` and `playwright.config.ts` only arrive with Task 1. Wrong selectors or timing problems can only surface during later tasks.
+- **Suggested fix:** when the toolchain is introduced by the story, run the acceptance tester after the task that sets up the acceptance driver. Or let the plan mark a setup task that runs before step 2.
+
+## 7. Agents can't stop processes they started
+
+- **When:** the Task 1 implementer, after running Playwright against Vite.
+- **What happened:** the classifier denied `pkill`, so the implementer asked the controller to stop its leftover Playwright and Vite processes. The controller can't do that on a subagent's behalf without the user. As it happened, nothing was still running when checked.
+- **Suggested fix:** give the implementer brief a rule to run servers only through the test runner's own lifecycle (Playwright `webServer`), or with a timeout, and never as a detached process.
