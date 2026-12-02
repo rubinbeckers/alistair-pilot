@@ -1,4 +1,27 @@
 {
   "integrationBranch": "develop",
-  "backlog": { "provider": "file" }
+  "backlog": {
+    "provider": "file"
+  },
+  "commands": {
+    "install": "npm ci",
+    "lint": "npm run lint",
+    "typecheck": "npm run typecheck",
+    "test": "npm test",
+    "build": "npm run build",
+    "acceptanceTest": "npm run test:acceptance",
+    "dev": "npm run dev"
+  },
+  "devServer": {
+    "port": 5173,
+    "healthPath": "/"
+  },
+  "paths": {
+    "acceptanceTests": "tests/acceptance",
+    "appSource": "src",
+    "acceptanceReport": "test-results/acceptance.xml"
+  },
+  "versionFiles": [
+    "package.json"
+  ]
 }

@@ -21,8 +21,8 @@ be overridden with `data-theme` on `<html>`.
 
 ## Components
 
-- **Key** — digit, function, operator, equals, wide; default, hover (lift and warmer fill), pressed (sinks flat), focus, operator selected (`aria-pressed="true"`, inverted), disabled
-- **Display** — expression line, result; default, long result (wraps), error (plain-words message replacing the result)
+- **Key** — digit, function (clear, delete, sign, percent), operator, equals; default, hover (lift and warmer fill), pressed (sinks flat, also shown briefly when the matching keyboard key is typed), focus, operator selected (aria-pressed="true", inverted), disabled
+- **Display** — expression line, result; default, long result (stays on one line and never breaks mid-number: the font shrinks to fit the Display's width, using a container query and `--display-char-width`, with the result's length in `--result-chars`), long expression (one line; keeps its end, the latest input, visible behind a leading ellipsis; the text sits in a `dir="ltr"` span inside the right-to-left line), error (plain-words message replacing the result, on one line)
 - **Panel** — outlined container with hard shadow and an optional uppercase title
 - **Button** — primary (cyan), secondary, danger (red); default, hover (lift), pressed, focus, disabled, busy (`aria-busy`)
 - **TextField** — label, input, hint; default, hover, focus, invalid (error replaces hint), disabled
@@ -32,8 +32,8 @@ be overridden with `data-theme` on `<html>`.
 
 ## Rules
 
-- The calculator is the page: one centred Panel no wider than 22.5rem, the Display on top and the 4-column keypad below it. Secondary blocks, such as history, stack below it on narrow screens and sit beside it on wide ones.
-- Roomy density: keys are at least 64px and square, with `--space-3` between them. The keypad never scrolls.
+- The calculator is the page: one centred Panel no wider than 22.5rem, with the Display on top and a 5 × 4 keypad below it (AC ⌫ % ÷ / 7 8 9 × / 4 5 6 − / 1 2 3 + / ± 0 . =). On short, wide screens (landscape, height under 520px), the Display sits to the left of the keypad instead, in a Panel up to 40rem wide. The classes are `.page` (centres it in the viewport) and `.calculator` (the Panel's layout); the widths are `--calculator-width` and `--calculator-width-wide`. Secondary blocks, such as history, stack below the calculator on narrow screens and sit beside it on wide ones.
+- Roomy density: keys are square and at least 64px, with --space-3 between them. On short, wide screens they may shrink to 44px (--target-control) and lose their square shape. The keypad never scrolls. Keys use `touch-action: manipulation`, so fast double taps on a phone don't zoom the page.
 - Hover effects only apply on devices that hover (`@media (hover: hover)`). Under `prefers-reduced-motion`, hover changes colour only.
 - Bright fills (cyan, red, grey) always carry dark text (`--color-on-bright`), never white. Key and Button labels are bold.
 - Forms: the label goes above the field, with the hint below it. An error replaces the hint, says how to fix the problem, and appears when the user submits or leaves the field.
@@ -44,11 +44,11 @@ be overridden with `data-theme` on `<html>`.
 ## Reference screen
 
 `docs/permanent/design/specimen.html`. When unsure how something should look,
-match it. Once a real screen embodies the system, name its route here too.
+match it. The app's `/` route now embodies the system for the calculator itself.
 
 **Voice:** Short, plain and friendly. Use sentence case for text and uppercase only for panel and dialog titles. Buttons are verbs ("Clear history"), not "OK". Errors say what happened and what to do, without blame or codes ("Can't divide by zero").
 
-**Accessibility:** WCAG 2.2 AA: 4.5:1 contrast for text and 3:1 for large text and control outlines in both themes. A visible 3px focus ring on everything focusable. Targets of at least 44px, and 64px for keys. The whole calculator works from the keyboard (digits, operators, Enter for =, Escape to clear, Backspace to delete), and results are announced to screen readers.
+**Accessibility:** WCAG 2.2 AA: 4.5:1 contrast for text and 3:1 for large text and control outlines in both themes. A visible 3px focus ring on everything focusable. Targets of at least 44px, and 64px for keys. The whole calculator works from the keyboard (digits, operators, Enter for =, Escape to clear, Backspace to delete), and results are announced to screen readers through a polite live region hidden with `.visually-hidden`.
 
 **Provenance:** Built from scratch with the user on 2026-12-01. Of three directions (Gumdrop, Poster, Clay), the user chose Poster and asked for hover effects. Colours are taken from bewire.be's theme stylesheet (navy #232D3B, cyan #00D4DB, red #FF3333, grey #C5CBD6, deep teal #004650). The references stay outside the repository.
 
@@ -61,7 +61,7 @@ rely on what is named here.
   further `.<qualifier>` for repeated elements, such as `calculator.result`
   or `calculator.key.7`. Every input, button, key, status or error region,
   and every display region a test reads needs one.
-- **Routes:** _added by the stories that create screens._
+- **Routes:** `/` — the calculator (see `### calculator`)
 - **Non-UI interfaces:** none.
 
 List each screen's or command's test ids and route under its own
@@ -71,3 +71,15 @@ list would conflict on every story.
 
 When a test needs an element or route that isn't listed, the gap is closed
 here, in the story that needs it, rather than worked around in the test.
+
+### calculator
+
+Route `/`. One screen.
+
+- `calculator.display`: the Display region.
+- `calculator.expression`: the expression line. It is empty when nothing has been entered.
+- `calculator.result`: the large number, or the error message.
+- `calculator.key.<name>`: each key. The names are `0` to `9`, `decimal`, `plus`, `minus`, `multiply`, `divide`, `equals`, `percent`, `sign`, `delete` and `clear`. The accessible names are the spoken names in `accessibility.key-names`.
+- The selected operator key has `aria-pressed="true"`. Every other operator key has `aria-pressed="false"`.
+- A key typed on the keyboard has `data-pressed="true"` for 150 ms.
+- `calculator.announcer`: the polite live region (`role="status"`) that holds each new result or message.
