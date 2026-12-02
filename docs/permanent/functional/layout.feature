@@ -3,7 +3,7 @@ Feature: Layout
   @rule:layout.fits-screen
   Rule: The display and the whole keypad fit on phone and laptop screens without scrolling or zooming
 
-    @scn-pending:layout.no-scrolling
+    @scn:layout.no-scrolling
     Scenario Outline: The calculator fits the screen without scrolling
       Given a <screen> screen of <width> by <height>
       When the user opens the calculator
