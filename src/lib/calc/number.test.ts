@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Decimal, formatEntry, formatResult } from './number';
-import { KEY_NAME, OPERATOR_SYMBOL, type CalcKey } from './keys';
+import { KEY_NAME, OPERATOR_SYMBOL, isDigit, type CalcKey } from './keys';
 
 const d = (v: string) => new Decimal(v);
 
@@ -50,6 +50,18 @@ describe('formatResult', () => {
   it('uses scientific notation for 16 digits before the point', () => {
     expect(formatResult(d('1000000000000000'))).toBe('1e+15');
   });
+
+  it('rounds the fraction away from a 15-digit integer part', () => {
+    expect(formatResult(d('123456789012345.678'))).toBe('123,456,789,012,346');
+  });
+
+  it('switches to scientific notation when rounding reaches 16 digits', () => {
+    expect(formatResult(d('999999999999999.5'))).toBe('1e+15');
+  });
+
+  it('rounds a mixed number to 12 significant digits', () => {
+    expect(formatResult(d('1234.56789012345'))).toBe('1,234.56789012');
+  });
 });
 
 describe('formatEntry', () => {
@@ -87,5 +99,15 @@ describe('KEY_NAME', () => {
 
   it('gives operators their symbols', () => {
     expect(OPERATOR_SYMBOL).toEqual({ plus: '+', minus: '−', multiply: '×', divide: '÷' });
+  });
+});
+
+describe('isDigit', () => {
+  it.each(['0', '5', '9'])('accepts %s', (value) => {
+    expect(isDigit(value)).toBe(true);
+  });
+
+  it.each(['', '10', 'a', '.', 'decimal', '٣'])('rejects %j', (value) => {
+    expect(isDigit(value)).toBe(false);
   });
 });

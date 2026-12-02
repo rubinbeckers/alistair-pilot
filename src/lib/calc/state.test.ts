@@ -86,6 +86,16 @@ describe('the expression line', () => {
     expect(shown.display).toBe('1,284.5');
   });
 
+  it('drops a trailing point when the number becomes a term', () => {
+    const shown = view(run('5. + 3 ='));
+    expect(shown.expression).toBe('5 + 3 =');
+    expect(shown.display).toBe('8');
+  });
+
+  it('keeps typed trailing zeros in a term', () => {
+    expect(view(run('84.60 ÷ 3 =')).expression).toBe('84.60 ÷ 3 =');
+  });
+
   it('shows the operator waiting for its number', () => {
     expect(view(run('12 +')).expression).toBe('12 +');
   });

@@ -1,5 +1,5 @@
 import { DivisionByZeroError, evaluate } from './evaluate';
-import { OPERATOR_SYMBOL, type CalcKey, type Digit, type Operator } from './keys';
+import { OPERATOR_SYMBOL, isDigit, type CalcKey, type Digit, type Operator } from './keys';
 import { Decimal, MAX_ENTRY_DIGITS, formatEntry, formatResult } from './number';
 
 const DIVIDE_BY_ZERO = "Can't divide by zero";
@@ -99,10 +99,6 @@ export function view(state: CalcState): CalcView {
   }
 }
 
-function isDigit(key: CalcKey): key is Digit {
-  return key.length === 1 && key >= '0' && key <= '9';
-}
-
 function pressEntry(state: CalcState, key: Digit | 'decimal'): CalcState {
   // After a result or the error, a digit or the point starts afresh.
   const input = state.kind === 'input' ? state : FRESH;
@@ -132,7 +128,7 @@ function pressOperator(state: CalcState, operator: Operator): CalcState {
       return { kind: 'input', terms: [{ value: state.value }], operators: [operator], current: null };
     case 'input':
       if (state.current !== null) {
-        return { kind: 'input', terms: [...state.terms, state.current], operators: [...state.operators, operator], current: null };
+        return { kind: 'input', terms: [...state.terms, asTerm(state.current)], operators: [...state.operators, operator], current: null };
       }
       // An operator before any number uses zero as the first number.
       if (state.terms.length === 0) {
@@ -197,7 +193,7 @@ function pressPercent(state: CalcState): CalcState {
 function pressEquals(state: CalcState): CalcState {
   if (state.kind !== 'input') return state;
   // A trailing operator is ignored; with nothing entered, the number is zero.
-  const terms = state.current !== null ? [...state.terms, state.current] : state.terms.length > 0 ? state.terms : [ZERO];
+  const terms = state.current !== null ? [...state.terms, asTerm(state.current)] : state.terms.length > 0 ? state.terms : [ZERO];
   const operators = state.operators.slice(0, terms.length - 1);
   try {
     return { kind: 'result', terms, operators, value: evaluate(terms.map(valueOf), operators) };
@@ -205,6 +201,11 @@ function pressEquals(state: CalcState): CalcState {
     if (error instanceof DivisionByZeroError) return { kind: 'error' };
     throw error;
   }
+}
+
+// A finished entry loses a trailing point: '5.' becomes the term '5'.
+function asTerm(operand: Operand): Operand {
+  return 'entry' in operand && operand.entry.endsWith('.') ? { entry: operand.entry.slice(0, -1) } : operand;
 }
 
 function valueOf(operand: Operand): Decimal {

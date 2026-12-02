@@ -1,4 +1,4 @@
-import type { CalcKey, Digit } from './calc/keys';
+import { isDigit, type CalcKey } from './calc/keys';
 
 const NAMED: Record<string, CalcKey> = {
   '.': 'decimal',
@@ -13,8 +13,6 @@ const NAMED: Record<string, CalcKey> = {
   Escape: 'clear',
   Backspace: 'delete',
 };
-
-const isDigit = (key: string): key is Digit => key.length === 1 && key >= '0' && key <= '9';
 
 /** Maps a keyboard event to a calculator key, or null when it is not one (or a modifier is held). */
 export function keyFromKeyboard(
