@@ -9,6 +9,10 @@ const SYMBOL_KEY: Record<string, CalcKey> = {
   '×': 'multiply',
   '÷': 'divide',
   '=': 'equals',
+  '%': 'percent',
+  '±': 'sign',
+  '⌫': 'delete',
+  C: 'clear',
 };
 
 function toKey(char: string): CalcKey {
@@ -214,6 +218,7 @@ describe('press', () => {
     '', '1250', '007', '.', '1.5.2', '1234567890123456', '1250 + 34.5', '1250 + 34.5 =',
     '12 +', '12 + 3', '8 ÷ 0 =', '8 ÷ 0 = +', '8 ÷ 0 = 5 + 1 =', '6 × 7 =', '6 × 7 = + 8 =',
     '− 5 =', '5 +', '5 + =', '2 + 3 = =', '123456789 × 1000000000000 =',
+    '25 ±', '6 × 7 = ±', '10 × ±', '50 + 10 %', '25 %', '6 × 7 = %', '200 − 10 % =', '2 + ×', '8 ÷ 0 + 5 %', '⌫', 'C',
   ];
 
   it.each(reached)('never throws for any key after "%s"', (keys) => {
@@ -222,11 +227,133 @@ describe('press', () => {
       expect(() => view(press(state, key))).not.toThrow();
     }
   });
+});
 
-  it.each(reached)('leaves the state unchanged for keys not yet handled, after "%s"', (keys) => {
-    const state = run(keys);
-    for (const key of ['percent', 'sign', 'delete', 'clear'] as const) {
-      expect(view(press(state, key))).toEqual(view(state));
-    }
+describe('delete', () => {
+  it('removes the last digit', () => {
+    expect(display('123 ⌫')).toBe('12');
+  });
+
+  it('gives zero when the only digit is removed', () => {
+    expect(display('7 ⌫')).toBe('0');
+  });
+
+  it('removes the decimal point', () => {
+    expect(display('1.5 ⌫ ⌫')).toBe('1');
+  });
+
+  it('removes the minus sign last', () => {
+    expect(display('5 ± ⌫')).toBe('−0');
+    expect(display('5 ± ⌫ ⌫')).toBe('0');
+  });
+
+  it('is ignored after a result', () => {
+    const shown = view(run('2 + 3 = ⌫'));
+    expect(shown.display).toBe('5');
+    expect(shown.expression).toBe('2 + 3 =');
+  });
+
+  it('is ignored while an operator waits', () => {
+    const shown = view(run('12 + ⌫'));
+    expect(shown.expression).toBe('12 +');
+    expect(shown.selectedOperator).toBe('plus');
+  });
+
+  it('is ignored on the error message', () => {
+    expect(view(run('8 ÷ 0 = ⌫')).isError).toBe(true);
+  });
+});
+
+describe('clear', () => {
+  it('resets display and expression', () => {
+    const shown = view(run('1250 + 34.5 C'));
+    expect(shown.display).toBe('0');
+    expect(shown.expression).toBe('');
+  });
+
+  it('resets after a result', () => {
+    expect(view(run('2 + 3 = C'))).toEqual(view(initialState()));
+  });
+
+  it('leaves the error message', () => {
+    const shown = view(run('8 ÷ 0 = C'));
+    expect(shown.display).toBe('0');
+    expect(shown.isError).toBe(false);
+  });
+});
+
+describe('operator replacement', () => {
+  it('lets a second operator replace the first', () => {
+    const shown = view(run('2 + × 3 ='));
+    expect(shown.expression).toBe('2 × 3 =');
+    expect(shown.display).toBe('6');
+  });
+
+  it('shows the replacing operator as selected', () => {
+    const shown = view(run('2 + ×'));
+    expect(shown.expression).toBe('2 ×');
+    expect(shown.selectedOperator).toBe('multiply');
+  });
+});
+
+describe('sign', () => {
+  it('flips the number being entered', () => {
+    expect(display('25 ±')).toBe('−25');
+  });
+
+  it('flips back on a second press', () => {
+    expect(display('25 ± ±')).toBe('25');
+  });
+
+  it('flips the result just shown', () => {
+    expect(display('6 × 7 = ±')).toBe('−42');
+  });
+
+  it('starts the next number as negative', () => {
+    expect(display('10 × ±')).toBe('−0');
+    expect(display('10 × ± 4 =')).toBe('−40');
+  });
+
+  it('starts the first number as negative', () => {
+    expect(display('± 5')).toBe('−5');
+  });
+
+  it('is ignored on the error message', () => {
+    expect(view(run('8 ÷ 0 = ±')).isError).toBe(true);
+  });
+});
+
+describe('percent', () => {
+  it.each([
+    ['200 − 10 % =', '180'],
+    ['50 + 10 % =', '55'],
+    ['20 × 3 + 10 % =', '66'],
+    ['50 × 10 % =', '5'],
+  ])('%s shows %s', (keys, expected) => {
+    expect(display(keys)).toBe(expected);
+  });
+
+  it('divides a lone number by one hundred', () => {
+    expect(display('25 %')).toBe('0.25');
+  });
+
+  it('shows the computed value in the expression', () => {
+    expect(view(run('200 − 20 %')).expression).toBe('200 − 40');
+  });
+
+  it('starts a new number when a digit follows', () => {
+    expect(display('50 + 10 % 7')).toBe('7');
+  });
+
+  it('is ignored while an operator waits', () => {
+    expect(view(run('12 + %')).expression).toBe('12 +');
+  });
+
+  it('is ignored on the error message', () => {
+    expect(view(run('8 ÷ 0 = %')).isError).toBe(true);
+  });
+
+  it('shows the error when the preceding calculation divides by zero', () => {
+    expect(view(run('8 ÷ 0 + 5 %')).isError).toBe(true);
   });
 });

@@ -57,8 +57,14 @@ export function press(state: CalcState, key: CalcKey): CalcState {
       return pressOperator(state, key);
     case 'equals':
       return pressEquals(state);
-    default:
-      return state;
+    case 'delete':
+      return pressDelete(state);
+    case 'clear':
+      return initialState();
+    case 'sign':
+      return pressSign(state);
+    case 'percent':
+      return pressPercent(state);
   }
 }
 
@@ -132,7 +138,59 @@ function pressOperator(state: CalcState, operator: Operator): CalcState {
       if (state.terms.length === 0) {
         return { kind: 'input', terms: [ZERO], operators: [operator], current: null };
       }
+      // Straight after another operator, the new one replaces it.
+      return { ...state, operators: [...state.operators.slice(0, -1), operator] };
+  }
+}
+
+// Only a number being typed can lose a character.
+function pressDelete(state: CalcState): CalcState {
+  if (state.kind !== 'input' || state.current === null || !('entry' in state.current)) return state;
+  return { ...state, current: { entry: withoutLastCharacter(state.current.entry) } };
+}
+
+// The minus sign goes last: '-5' becomes '-0', and '-0' becomes '0'.
+function withoutLastCharacter(entry: string): string {
+  if (entry === '-0') return '0';
+  const rest = entry.slice(0, -1);
+  return rest === '' ? '0' : rest === '-' ? '-0' : rest;
+}
+
+function pressSign(state: CalcState): CalcState {
+  switch (state.kind) {
+    case 'error':
       return state;
+    case 'result':
+      return { ...state, value: state.value.neg() };
+    case 'input': {
+      const { current } = state;
+      if (current === null) return { ...state, current: { entry: '-0' } };
+      if ('value' in current) return { ...state, current: { value: current.value.neg() } };
+      const entry = current.entry.startsWith('-') ? current.entry.slice(1) : `-${current.entry}`;
+      return { ...state, current: { entry } };
+    }
+  }
+}
+
+// Percent is resolved at once: the number becomes its computed value. After
+// plus or minus it is that share of everything before the operator.
+function pressPercent(state: CalcState): CalcState {
+  if (state.kind === 'error') return state;
+  if (state.kind === 'result') {
+    return { kind: 'input', terms: [], operators: [], current: { value: state.value.div(100) } };
+  }
+  if (state.current === null) return state;
+  const number = valueOf(state.current);
+  const last = state.operators.at(-1);
+  try {
+    const value =
+      last === 'plus' || last === 'minus'
+        ? evaluate(state.terms.map(valueOf), state.operators.slice(0, -1)).mul(number).div(100)
+        : number.div(100);
+    return { ...state, current: { value } };
+  } catch (error) {
+    if (error instanceof DivisionByZeroError) return { kind: 'error' };
+    throw error;
   }
 }
 
