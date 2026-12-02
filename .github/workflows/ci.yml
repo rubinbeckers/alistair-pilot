@@ -31,7 +31,7 @@ jobs:
   acceptance:
     runs-on: ubuntu-latest
     env:
-      ALISTAIR_PORT: 4173
+      BASIL_PORT: 4173
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -45,7 +45,7 @@ Confidence: high
 
 ## Confirmation
 
-The `lint`, `typecheck`, `test` and `build` commands in `alistair.config.json`
+The `lint`, `typecheck`, `test` and `build` commands in `basil.config.json`
 pass locally and in CI. Calculator logic modules have no Svelte imports, which
 is checked in review.
 

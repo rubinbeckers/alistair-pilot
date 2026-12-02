@@ -21,12 +21,12 @@ npm test
 ```
 
 The acceptance tests run in Chromium and WebKit through Playwright, which
-starts the dev server itself on the port you give it (`ALISTAIR_PORT` is
+starts the dev server itself on the port you give it (`BASIL_PORT` is
 required):
 
 ```sh
 npx playwright install chromium webkit
-ALISTAIR_PORT=<port> npm run test:acceptance
+BASIL_PORT=<port> npm run test:acceptance
 ```
 
 ## Documentation

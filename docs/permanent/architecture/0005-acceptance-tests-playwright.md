@@ -17,7 +17,7 @@ screen-reader announcements. Parallel stories each test on their own port.
 - Exact screen sizes such as 640 × 360 (`layout.no-scrolling`).
 - Checking spoken names and announcements as assistive technology sees them (`accessibility.key-names`, `accessibility.result-announced`).
 - Covering the engine iPhones use, since phones are a main user ([O1]).
-- A JUnit report for Alistair's scenario check, and a server on `ALISTAIR_PORT` that is never reused.
+- A JUnit report for BASIL's scenario check, and a server on `BASIL_PORT` that is never reused.
 
 ## Considered options
 
@@ -29,7 +29,7 @@ screen-reader announcements. Parallel stories each test on their own port.
 
 We will write acceptance tests with Playwright Test in `tests/acceptance/`,
 running in Chromium and WebKit. Playwright starts the app with Vite on the
-port in `ALISTAIR_PORT`, fails when the port is busy, and never reuses a
+port in `BASIL_PORT`, fails when the port is busy, and never reuses a
 running server. Tests find elements by accessible role and name, or by the
 `data-testid` names in `design.md`'s Testability Contract. They read
 announcements from the page's live region, and write a JUnit report to
@@ -45,7 +45,7 @@ Confidence: high
 
 ## Confirmation
 
-`npm run test:acceptance` passes locally and in CI. Alistair's isolation check
+`npm run test:acceptance` passes locally and in CI. BASIL's isolation check
 confirms that no file in `tests/acceptance/` imports from `src/`, and its
 scenario check reads the JUnit report.
 

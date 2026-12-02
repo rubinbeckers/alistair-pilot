@@ -421,7 +421,7 @@ None.
 ## Rulings made during implementation
 
 - - Ruling: committed a stub package.json + lockfile (no deps) and ran setup --no-baseline, approved by the owner — setup's install step can't pass before Task 1 builds the toolchain — cost if wrong: none lasting; Task 1 replaces the stub. Friction recorded in FINDINGS.md at the owner's request (keep adding to it).
-- - Ruling: playwright.config.ts throwing when ALISTAIR_PORT is unset stays — Alistair and CI always set it, and failing loudly beats testing a wrong port — cost if wrong: a contributor running bare `npx playwright test` gets an error and must set the variable.
+- - Ruling: playwright.config.ts throwing when BASIL_PORT is unset stays — BASIL and CI always set it, and failing loudly beats testing a wrong port — cost if wrong: a contributor running bare `npx playwright test` gets an error and must set the variable.
 - - Ruling: formatResult keeps integer parts exact up to 15 digits and rounds only the fractional part to reach 12 significant digits; scientific notation uses 12 significant digits — the plan's own example (999,999,999,999,999 stays plain) contradicts strict 12-digit rounding, and [S28] says "at least 12 significant digits" — cost if wrong: results with a large integer part can show up to 15 digits rather than 12.
 - - Ruling: the plan's test "[1,0,5], [plus,divide] throws" was wrong (1 + 0 ÷ 5 = 1); the test uses [1,5,0] for a mid-chain division by zero, plus a case that [1,0,5] returns 1 — a planning error, and the intent (division by zero anywhere in a chain throws) is kept — cost if wrong: none.
 - - Ruling: CalcState is a discriminated union (input / result / error) rather than an interface — callers only read it through view(), so the plan's contract holds — cost if wrong: none outside state.ts.
@@ -452,7 +452,7 @@ None.
  .gitignore                                         |    4 +
  FINDINGS.md                                        |   56 +
  README.md                                          |   35 +
- alistair.config.json                               |   25 +-
+ basil.config.json                               |   25 +-
  .../architecture/0004-toolchain-svelte-vite.md     |   54 +
  .../0005-acceptance-tests-playwright.md            |   54 +
  .../architecture/0006-decimal-arithmetic.md        |   54 +

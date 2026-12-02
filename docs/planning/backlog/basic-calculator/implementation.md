@@ -18,7 +18,7 @@ Chromium and WebKit.
 
 - Runtime and tools (draft:toolchain-svelte-vite): Node.js 24 LTS, npm, TypeScript, Svelte 5 (runes), Vite, Vitest, ESLint with `eslint-plugin-svelte`, `svelte-check`.
 - npm scripts, matching the Config block: `dev`, `build`, `lint`, `typecheck`, `test` (Vitest, unit only, `src/**/*.test.ts`), `test:acceptance` (Playwright).
-- Acceptance tests (draft:acceptance-tests-playwright): Playwright Test in `tests/acceptance/`, Chromium and WebKit projects, JUnit report at `test-results/acceptance.xml`. The web server is Vite on `ALISTAIR_PORT` with `strictPort: true`, and `reuseExistingServer` is `false`. `npm run dev` also uses `ALISTAIR_PORT` when set, and 5173 otherwise.
+- Acceptance tests (draft:acceptance-tests-playwright): Playwright Test in `tests/acceptance/`, Chromium and WebKit projects, JUnit report at `test-results/acceptance.xml`. The web server is Vite on `BASIL_PORT` with `strictPort: true`, and `reuseExistingServer` is `false`. `npm run dev` also uses `BASIL_PORT` when set, and 5173 otherwise.
 - Arithmetic (draft:decimal-arithmetic): `decimal.js-light`, at a working precision of 20 significant digits, with results rounded half up to 12 significant digits for display. Calculator logic never does arithmetic on plain numbers for user-visible values.
 - Font (draft:self-hosted-font): `@fontsource/space-grotesk`, weights 500 and 700, Latin subset only. No request to any third-party host.
 - Styles: the app imports `docs/permanent/design/design.css` as its only source of tokens and component classes. A missing value becomes a token there first.
@@ -106,7 +106,7 @@ computed value, as in `200 − 20`.
 - **Files:** `package.json` (scripts and dependencies): create; `package-lock.json`: create; `vite.config.ts`, `svelte.config.js`, `tsconfig.json`, `eslint.config.js`, `playwright.config.ts`, `index.html`: create; `src/main.ts`, `src/App.svelte`: create; `.gitignore` (add `node_modules/`, `dist/`, `test-results/`, `playwright-report/`): modify; `src/shell.test.ts`: create
 - **Uses / provides:** the npm scripts in Constraints; the `src/` layout from Ownership
 - **Tests first:** `shell.test.ts › no third-party hosts`: `index.html`, everything under `src/` and the design.css imported by `main.ts` contain no `http://` or `https://` URL. `shell.test.ts › design tokens come from design.css`: `main.ts` imports `docs/permanent/design/design.css`.
-- **Done when:** `npm run lint`, `typecheck`, `test` and `build` pass. `npm run dev` serves a page with an empty Panel in Space Grotesk, loaded from the app itself. `npm run test:acceptance` starts Vite on `ALISTAIR_PORT`, fails fast when that port is busy, runs both browser projects and writes the JUnit report. The tests fail on assertions, not on configuration errors.
+- **Done when:** `npm run lint`, `typecheck`, `test` and `build` pass. `npm run dev` serves a page with an empty Panel in Space Grotesk, loaded from the app itself. `npm run test:acceptance` starts Vite on `BASIL_PORT`, fails fast when that port is busy, runs both browser projects and writes the JUnit report. The tests fail on assertions, not on configuration errors.
 
 ### Task 2: Number formatting
 
