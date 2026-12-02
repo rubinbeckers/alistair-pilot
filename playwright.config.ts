@@ -7,6 +7,8 @@ if (!port) {
 
 export default defineConfig({
   testDir: 'tests/acceptance',
+  // Keep artifacts away from the JUnit file, which Playwright would otherwise clean.
+  outputDir: 'test-results/artifacts',
   reporter: [
     ['list'],
     ['junit', { outputFile: 'test-results/acceptance.xml' }],
@@ -20,7 +22,6 @@ export default defineConfig({
   webServer: {
     command: 'npm run dev',
     url: `http://localhost:${port}`,
-    reuseExistingServer: false,
-    env: { ALISTAIR_PORT: String(port) },
+    reuseExistingServer: false,    env: { ALISTAIR_PORT: String(port) },
   },
 });
