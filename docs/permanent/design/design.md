@@ -32,8 +32,8 @@ be overridden with `data-theme` on `<html>`.
 
 ## Rules
 
-- The calculator is the page: one centred Panel no wider than 22.5rem, with the Display on top and a 5 × 4 keypad below it (AC ⌫ % ÷ / 7 8 9 × / 4 5 6 − / 1 2 3 + / ± 0 . =). On short, wide screens (landscape, height under 520px), the Display sits to the left of the keypad instead. Secondary blocks, such as history, stack below the calculator on narrow screens and sit beside it on wide ones.
-- Roomy density: keys are square and at least 64px, with --space-3 between them. On short, wide screens they may shrink to 44px (--target-control) and lose their square shape. The keypad never scrolls.
+- The calculator is the page: one centred Panel no wider than 22.5rem, with the Display on top and a 5 × 4 keypad below it (AC ⌫ % ÷ / 7 8 9 × / 4 5 6 − / 1 2 3 + / ± 0 . =). On short, wide screens (landscape, height under 520px), the Display sits to the left of the keypad instead, in a Panel up to 40rem wide. The classes are `.page` (centres it in the viewport) and `.calculator` (the Panel's layout); the widths are `--calculator-width` and `--calculator-width-wide`. Secondary blocks, such as history, stack below the calculator on narrow screens and sit beside it on wide ones.
+- Roomy density: keys are square and at least 64px, with --space-3 between them. On short, wide screens they may shrink to 44px (--target-control) and lose their square shape. The keypad never scrolls. Keys use `touch-action: manipulation`, so fast double taps on a phone don't zoom the page.
 - Hover effects only apply on devices that hover (`@media (hover: hover)`). Under `prefers-reduced-motion`, hover changes colour only.
 - Bright fills (cyan, red, grey) always carry dark text (`--color-on-bright`), never white. Key and Button labels are bold.
 - Forms: the label goes above the field, with the hint below it. An error replaces the hint, says how to fix the problem, and appears when the user submits or leaves the field.
@@ -44,11 +44,11 @@ be overridden with `data-theme` on `<html>`.
 ## Reference screen
 
 `docs/permanent/design/specimen.html`. When unsure how something should look,
-match it. Once a real screen embodies the system, name its route here too.
+match it. The app's `/` route now embodies the system for the calculator itself.
 
 **Voice:** Short, plain and friendly. Use sentence case for text and uppercase only for panel and dialog titles. Buttons are verbs ("Clear history"), not "OK". Errors say what happened and what to do, without blame or codes ("Can't divide by zero").
 
-**Accessibility:** WCAG 2.2 AA: 4.5:1 contrast for text and 3:1 for large text and control outlines in both themes. A visible 3px focus ring on everything focusable. Targets of at least 44px, and 64px for keys. The whole calculator works from the keyboard (digits, operators, Enter for =, Escape to clear, Backspace to delete), and results are announced to screen readers.
+**Accessibility:** WCAG 2.2 AA: 4.5:1 contrast for text and 3:1 for large text and control outlines in both themes. A visible 3px focus ring on everything focusable. Targets of at least 44px, and 64px for keys. The whole calculator works from the keyboard (digits, operators, Enter for =, Escape to clear, Backspace to delete), and results are announced to screen readers through a polite live region hidden with `.visually-hidden`.
 
 **Provenance:** Built from scratch with the user on 2026-12-01. Of three directions (Gumdrop, Poster, Clay), the user chose Poster and asked for hover effects. Colours are taken from bewire.be's theme stylesheet (navy #232D3B, cyan #00D4DB, red #FF3333, grey #C5CBD6, deep teal #004650). The references stay outside the repository.
 
