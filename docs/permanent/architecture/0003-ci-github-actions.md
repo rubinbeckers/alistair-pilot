@@ -1,4 +1,4 @@
-# ADR 0003: Run CI on GitHub Actions under Alistair's CI rules
+# ADR 0003: Run CI on GitHub Actions under Orion's CI rules
 
 - **Status:** Accepted
 - **Date:** 2026-12-01
@@ -20,7 +20,7 @@ stack. The platform and the rules the jobs follow can be settled now.
 
 ## Considered options
 
-1. GitHub Actions, following Alistair's nine CI rules.
+1. GitHub Actions, following Orion's nine CI rules.
 2. An external CI service (CircleCI, Buildkite): rejected because it adds an account and integration with no benefit for a public GitHub repository.
 3. No CI, with checks only run locally: rejected because nothing would guarantee checks pass before a merge.
 
@@ -33,7 +33,7 @@ We will run CI on GitHub Actions under these rules:
 3. **Merging:** squash merge and auto-merge are allowed on `develop`. The squash commit message is the pull request's title and description. Merged branches are deleted automatically.
 4. **`main`** changes only through a `release/<version>` pull request, merged with a merge commit. `v*` tags are protected by a ruleset, and immutable releases are on.
 5. **Required checks:** lint, typecheck (when the stack has one), unit tests, build (when the project builds), and acceptance tests from the first scenario on, each as its own step.
-6. **Same commands:** CI runs the commands in `alistair.config.json`.
+6. **Same commands:** CI runs the commands in `orion.config.json`.
 7. **Cancel superseded runs:** a concurrency group per workflow and head ref, with `cancel-in-progress`.
 8. **No workflow-level path filters** on required checks. Skip work with job-level conditions instead.
 9. **Cache dependencies** through the setup actions' built-in caching.

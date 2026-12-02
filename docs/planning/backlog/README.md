@@ -1,3 +1,3 @@
 # Backlog
 
-One folder per item. Written by Alistair's backlog script.
+One folder per item. Written by Orion's backlog script.

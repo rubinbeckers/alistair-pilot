@@ -1,8 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const port = Number(process.env.ALISTAIR_PORT);
+const port = Number(process.env.ORION_PORT);
 if (!port) {
-  throw new Error('ALISTAIR_PORT must be set to run the acceptance tests');
+  throw new Error('ORION_PORT must be set to run the acceptance tests');
 }
 
 export default defineConfig({
@@ -23,6 +23,6 @@ export default defineConfig({
     command: 'npm run dev',
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
-    env: { ALISTAIR_PORT: String(port) },
+    env: { ORION_PORT: String(port) },
   },
 });

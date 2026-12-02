@@ -8,7 +8,7 @@
 
 The project needs a branching model that keeps reviewed, releasable work
 apart from work in progress. It also has to let several stories run in
-parallel without colliding. The Alistair workflow builds each story on its
+parallel without colliding. The Orion workflow builds each story on its
 own branch and delivers it as one pull request.
 
 ## Decision drivers

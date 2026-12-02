@@ -2,7 +2,7 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { svelteTesting } from '@testing-library/svelte/vite';
 import { defineConfig } from 'vitest/config';
 
-const port = process.env.ALISTAIR_PORT ? Number(process.env.ALISTAIR_PORT) : 5173;
+const port = process.env.ORION_PORT ? Number(process.env.ORION_PORT) : 5173;
 
 export default defineConfig({
   plugins: [svelte(), svelteTesting()],

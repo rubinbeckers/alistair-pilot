@@ -1,6 +1,6 @@
-# Alistair pilot: findings
+# Orion pilot: findings
 
-Friction met while running the Alistair workflow on this project, recorded
+Friction met while running the Orion workflow on this project, recorded
 so the plugin can be adjusted. Each entry says what happened, why it was a
 problem, what we did about it, and a suggested fix.
 
