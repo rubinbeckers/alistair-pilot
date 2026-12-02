@@ -1,6 +1,8 @@
 <script lang="ts">
   import { OPERATOR_SYMBOL, type CalcKey, type Operator } from '../calc/keys';
+  import { onDestroy } from 'svelte';
   import { initialState, press, view } from '../calc/state';
+  import { keyFromKeyboard } from '../keyboard';
   import Display from './Display.svelte';
   import Key from './Key.svelte';
 
@@ -40,7 +42,26 @@
   function onpress(key: CalcKey) {
     calc = press(calc, key);
   }
+
+  const PRESSED_MS = 150;
+  let pressedKey = $state<CalcKey | null>(null);
+  let pressedTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function onkeydown(event: KeyboardEvent) {
+    const key = keyFromKeyboard(event);
+    if (key === null) return;
+    // Stops a focused on-screen key from also clicking on Enter.
+    event.preventDefault();
+    onpress(key);
+    pressedKey = key;
+    clearTimeout(pressedTimer);
+    pressedTimer = setTimeout(() => (pressedKey = null), PRESSED_MS);
+  }
+
+  onDestroy(() => clearTimeout(pressedTimer));
 </script>
+
+<svelte:window {onkeydown} />
 
 <div class="calculator panel" role="group" aria-label="Calculator">
   <Display expression={shown.expression} result={shown.display} isError={shown.isError} />
@@ -51,6 +72,7 @@
         label={LABEL[key] ?? key}
         variant={variantOf(key)}
         selected={shown.selectedOperator === key}
+        pressed={pressedKey === key}
         {onpress}
       />
     {/each}

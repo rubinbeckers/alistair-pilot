@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/svelte';
-import { describe, expect, it } from 'vitest';
+import { tick } from 'svelte';
+import { describe, expect, it, vi } from 'vitest';
 import { KEY_NAME, type CalcKey } from '../calc/keys';
 import Calculator from './Calculator.svelte';
 
@@ -75,5 +76,68 @@ describe('Calculator', () => {
     const display = screen.getByTestId('calculator.display');
     expect(display.classList).toContain('display--error');
     expect(screen.getByTestId('calculator.result').textContent).toBe("Can't divide by zero");
+  });
+});
+
+describe('Calculator keyboard', () => {
+  const type = async (text: string) => {
+    for (const ch of text) await fireEvent.keyDown(window, { key: ch });
+  };
+  const result = () => screen.getByTestId('calculator.result');
+
+  it('types a calculation with order of operations', async () => {
+    render(Calculator);
+    await type('2+3*4=');
+    expect(result().textContent).toBe('14');
+  });
+
+  it('clears on Escape', async () => {
+    render(Calculator);
+    await type('12+3');
+    await fireEvent.keyDown(window, { key: 'Escape' });
+    expect(result().textContent).toBe('0');
+  });
+
+  it('deletes on Backspace', async () => {
+    render(Calculator);
+    await type('123');
+    await fireEvent.keyDown(window, { key: 'Backspace' });
+    expect(result().textContent).toBe('12');
+  });
+
+  it('ignores keys with a modifier held', async () => {
+    render(Calculator);
+    await fireEvent.keyDown(window, { key: '7', ctrlKey: true });
+    expect(result().textContent).toBe('0');
+  });
+
+  it('shows the key pressed for 150 ms, restarting on each repeat', async () => {
+    vi.useFakeTimers();
+    try {
+      render(Calculator);
+      await fireEvent.keyDown(window, { key: '7' });
+      expect(key('7').dataset.pressed).toBe('true');
+      await vi.advanceTimersByTimeAsync(100);
+      await fireEvent.keyDown(window, { key: '7', repeat: true });
+      await vi.advanceTimersByTimeAsync(100);
+      expect(key('7').dataset.pressed).toBe('true');
+      await vi.advanceTimersByTimeAsync(50);
+      expect(key('7').dataset.pressed).toBeUndefined();
+      expect(result().textContent).toBe('77');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('presses equals once, without a second 5, when Enter is typed on the focused 5 key', async () => {
+    render(Calculator);
+    await type('2+3');
+    key('5').focus();
+    const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    key('5').dispatchEvent(event);
+    await tick();
+    expect(event.defaultPrevented).toBe(true);
+    expect(result().textContent).toBe('5');
+    expect(screen.getByTestId('calculator.expression').textContent).toBe('2 + 3 =');
   });
 });
