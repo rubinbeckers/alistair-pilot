@@ -1,12 +1,23 @@
 import { test } from '@playwright/test';
 import { enterFresh, expectResult } from './helpers';
 
-const rows = (slug: string, r: [string, string][]) =>
-  r.forEach(([c, e]) => test(`[scn:${slug}] ${c} shows ${e}`, async ({ page }) => {
-    await enterFresh(page, c);
-    await expectResult(page, e);
-  }));
+for (const [calc, res] of [['200 − 10 % =', '180'], ['50 + 10 % =', '55']]) {
+  test('[scn:percent.add-or-subtract] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}
 
-rows('percent.add-or-subtract', [['200 − 10 % =', '180'], ['50 + 10 % =', '55']]);
-rows('percent.of-preceding-calculation', [['20 × 3 + 10 % =', '66']]);
-rows('percent.divides-by-hundred', [['50 × 10 % =', '5'], ['25 %', '0.25']]);
+for (const [calc, res] of [['20 × 3 + 10 % =', '66']]) {
+  test('[scn:percent.of-preceding-calculation] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}
+
+for (const [calc, res] of [['50 × 10 % =', '5'], ['25 %', '0.25']]) {
+  test('[scn:percent.divides-by-hundred] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}

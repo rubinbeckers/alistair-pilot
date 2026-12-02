@@ -1,28 +1,74 @@
 import { test, expect } from '@playwright/test';
 import { enter, enterFresh, expectResult, expression, key } from './helpers';
 
-const table = (slug: string, rows: [string, string][]) =>
-  rows.forEach(([calc, res]) =>
-    test(`[scn:${slug}] ${calc} shows ${res}`, async ({ page }) => {
-      await enterFresh(page, calc);
-      await expectResult(page, res);
-    }));
-
-table('arithmetic.basic-operations', [
+for (const [calc, res] of [
   ['1250 + 34.5 =', '1,284.5'], ['100 − 37 =', '63'], ['12 × 7 =', '84'], ['84.60 ÷ 3 =', '28.2'],
-]);
-table('arithmetic.multiplication-before-addition', [['2 + 3 × 4 =', '14']]);
-table('arithmetic.same-rank-left-to-right', [['10 − 4 − 3 =', '3'], ['100 ÷ 10 ÷ 2 =', '5']]);
-table('arithmetic.long-mixed-calculation', [['8 + 6 ÷ 3 − 2 × 1.5 =', '7']]);
-table('arithmetic.decimals-exact', [
+]) {
+  test('[scn:arithmetic.basic-operations] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}
+
+for (const [calc, res] of [['2 + 3 × 4 =', '14']]) {
+  test('[scn:arithmetic.multiplication-before-addition] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}
+
+for (const [calc, res] of [['10 − 4 − 3 =', '3'], ['100 ÷ 10 ÷ 2 =', '5']]) {
+  test('[scn:arithmetic.same-rank-left-to-right] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}
+
+for (const [calc, res] of [['8 + 6 ÷ 3 − 2 × 1.5 =', '7']]) {
+  test('[scn:arithmetic.long-mixed-calculation] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}
+
+for (const [calc, res] of [
   ['0.1 + 0.2 =', '0.3'], ['1.10 × 3 =', '3.3'], ['1 ÷ 3 =', '0.333333333333'], ['2 ÷ 3 =', '0.666666666667'],
-]);
-table('arithmetic.scientific-notation', [
+]) {
+  test('[scn:arithmetic.decimals-exact] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}
+
+for (const [calc, res] of [
   ['123456789 × 1000000000000 =', '1.23456789e+20'], ['1 ÷ 10000000 =', '1e-7'], ['1 ÷ 1000000 =', '0.000001'],
-]);
-table('arithmetic.divide-by-zero-message', [['8 ÷ 0 =', "Can't divide by zero"]]);
-table('arithmetic.operator-first-uses-zero', [['− 5 =', '−5']]);
-table('arithmetic.trailing-operator-ignored', [['5 + =', '5']]);
+]) {
+  test('[scn:arithmetic.scientific-notation] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}
+
+for (const [calc, res] of [['8 ÷ 0 =', "Can't divide by zero"]]) {
+  test('[scn:arithmetic.divide-by-zero-message] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}
+
+for (const [calc, res] of [['− 5 =', '−5']]) {
+  test('[scn:arithmetic.operator-first-uses-zero] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}
+
+for (const [calc, res] of [['5 + =', '5']]) {
+  test('[scn:arithmetic.trailing-operator-ignored] ' + calc + ' shows ' + res, async ({ page }) => {
+    await enterFresh(page, calc);
+    await expectResult(page, res);
+  });
+}
 
 test('[scn:arithmetic.expression-while-entering] expression while entering', async ({ page }) => {
   await enterFresh(page, '1250 + 34.5');
