@@ -25,7 +25,7 @@ in an external tracker.
 ## Decision
 
 We will use the `file` backlog provider (`"backlog": { "provider": "file" }`
-in `alistair.config.json`), because it needs nothing outside the repository.
+in `orion.config.json`), because it needs nothing outside the repository.
 The backlog script commits backlog changes straight to `develop`. That is
 the one exception to pull-request-only changes, because backlog items are
 planning data, not product changes.
@@ -39,7 +39,7 @@ Confidence: high
 
 ## Confirmation
 
-`node <alistair>/scripts/backlog.mjs --project . list` reads the backlog
+`node <orion>/scripts/backlog.mjs --project . list` reads the backlog
 without errors. The wiring check passes.
 
 ## Scenarios

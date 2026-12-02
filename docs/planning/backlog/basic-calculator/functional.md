@@ -9,7 +9,7 @@ item: basic-calculator
 Everyday people often need a quick sum on a phone or laptop: splitting a
 bill, checking a discount, adding up a receipt. This project has no product
 yet, so there's nothing to do that with. It also needs a first real story to
-take the Alistair workflow from idea to merged pull request. A small,
+take the Orion workflow from idea to merged pull request. A small,
 complete calculator does both. We'll know it's solved when someone can open
 the app, do their sum by tapping or typing, and trust the answer they see.
 
@@ -90,7 +90,7 @@ the app, do their sum by tapping or typing, and trust the answer they see.
 
 ## Context
 
-This is the project's first story and its pilot of the Alistair workflow,
+This is the project's first story and its pilot of the Orion workflow,
 from idea to merged pull request. The repository has a design system
 (`docs/permanent/design/`, with the calculator keypad, display and error
 state shown in `specimen.html`) and no app code yet. Calculation history was
