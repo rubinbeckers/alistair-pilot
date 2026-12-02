@@ -48,3 +48,9 @@ problem, what we did about it, and a suggested fix.
 - **When:** the Task 1 implementer, after running Playwright against Vite.
 - **What happened:** the classifier denied `pkill`, so the implementer asked the controller to stop its leftover Playwright and Vite processes. The controller can't do that on a subagent's behalf without the user. As it happened, nothing was still running when checked.
 - **Suggested fix:** give the implementer brief a rule to run servers only through the test runner's own lifecycle (Playwright `webServer`), or with a timeout, and never as a detached process.
+
+## 8. The acceptance tester's static mapping check passes vacuously while scenarios are pending
+
+- **When:** the acceptance tester reported `[static] OK` at step 2, and `check-pr --graduate` failed the static scenario mapping at the story review.
+- **What happened:** the tester wrote outline tests in a loop, naming them `` `[scn:${slug}] …` ``, so no literal marker exists in the source. At step 2 every scenario was tagged `@scn-pending:`, which the static check doesn't require, so it reported OK. After graduation flipped the tags to `@scn:`, the same check failed for 9 outline scenarios. Meanwhile the JUnit check showed all 44 scenarios passing. The problem was in place from step 2, but it surfaced only after all seven tasks were done.
+- **Suggested fix:** have the static check also require literal markers for the `@scn-pending:` tags the current story claims, so the tester gets the failure while it is still writing tests. The writing-acceptance-tests skill should also say that markers must be literal strings, not built from templates.
