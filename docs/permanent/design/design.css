@@ -50,6 +50,7 @@
   --text-xl: 1.75rem;
   --text-key: 1.6rem;
   --text-display: 3.2rem;
+  --display-char-width: 0.65;      /* widest em per character of a result; shrinks long results to fit */
   --weight-regular: 500;
   --weight-strong: 700;
   --tracking-caps: 0.04em;
@@ -246,16 +247,34 @@ body {
   padding: var(--space-4);
   text-align: right;
   overflow: hidden;
+  container-type: inline-size;     /* the result sizes itself to the Display's width (cqi) */
 }
-.display__expr { color: var(--color-on-screen-muted); font-size: var(--text-lg); min-height: 1.4em; }
+/* One line. A long expression keeps its end (the latest input) and loses its
+   start behind an ellipsis: the line runs right to left, and the text inside
+   it (a dir="ltr" span) still reads left to right. */
+.display__expr {
+  color: var(--color-on-screen-muted);
+  font-size: var(--text-lg);
+  min-height: 1.4em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+}
+/* One line, never broken. The font shrinks to fit the Display's width for
+   long values: --result-chars (set by the component to the result's length)
+   times --display-char-width ems must fit in 100cqi. The line height stays
+   fixed, so the Display doesn't change height as the font shrinks. */
 .display__result {
-  font-size: var(--text-display);
+  --result-size: var(--text-display);
+  font-size: min(var(--result-size), 100cqi / (var(--display-char-width) * var(--result-chars, 1)));
   font-weight: var(--weight-strong);
-  line-height: 1.1;
-  overflow-wrap: anywhere;
+  line-height: calc(var(--result-size) * 1.1);
+  white-space: nowrap;
+  overflow: hidden;
   font-variant-numeric: tabular-nums;
 }
-.display--error .display__result { color: var(--color-danger-on-screen); font-size: var(--text-xl); }
+.display--error .display__result { color: var(--color-danger-on-screen); --result-size: var(--text-xl); }
 
 /* Calculator: the page is one centred Panel, Display on top of the keypad,
    or beside it on short, wide screens. */

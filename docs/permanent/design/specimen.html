@@ -37,8 +37,8 @@
     <div class="row">
       <div class="calc panel" aria-label="Calculator">
         <div class="display" data-testid="calculator.display">
-          <div class="display__expr" data-testid="calculator.expression">1,250 +</div>
-          <div class="display__result" data-testid="calculator.result">34.5</div>
+          <div class="display__expr" data-testid="calculator.expression"><span dir="ltr">1,250 +</span></div>
+          <div class="display__result" data-testid="calculator.result" style="--result-chars: 4">34.5</div>
         </div>
         <div class="keypad">
           <button class="key key--fn" type="button" aria-label="clear">AC</button>
@@ -77,19 +77,23 @@
 
   <section data-component="Display">
     <h2>Display</h2>
-    <p>An inverted screen. The expression is muted on top and the result is large below it, in tabular figures. Long results wrap. Errors replace the result in plain words.</p>
+    <p>An inverted screen. The expression is muted on top and the result is large below it, in tabular figures. Results stay on one line: a long result shrinks to fit the Display's width, and a long expression keeps its end visible behind a leading ellipsis. Errors replace the result in plain words.</p>
     <div class="row">
       <div class="col display">
-        <div class="display__expr">1,250 + 34.5 =</div>
-        <div class="display__result">1,284.5</div>
+        <div class="display__expr"><span dir="ltr">1,250 + 34.5 =</span></div>
+        <div class="display__result" style="--result-chars: 7">1,284.5</div>
+      </div>
+      <div class="col display">
+        <div class="display__expr"><span dir="ltr">123,456,789 × 1,000,000,000,000 =</span></div>
+        <div class="display__result" style="--result-chars: 14">1.23456789e+20</div>
       </div>
       <div class="col display">
         <div class="display__expr"></div>
-        <div class="display__result">98,765,432,109,876</div>
+        <div class="display__result" style="--result-chars: 20">−123,456,789,012,345</div>
       </div>
       <div class="col display display--error" role="alert">
-        <div class="display__expr">8 ÷ 0</div>
-        <div class="display__result">Can't divide by zero</div>
+        <div class="display__expr"><span dir="ltr">8 ÷ 0</span></div>
+        <div class="display__result" style="--result-chars: 20">Can't divide by zero</div>
       </div>
     </div>
   </section>

@@ -22,7 +22,7 @@ be overridden with `data-theme` on `<html>`.
 ## Components
 
 - **Key** — digit, function (clear, delete, sign, percent), operator, equals; default, hover (lift and warmer fill), pressed (sinks flat, also shown briefly when the matching keyboard key is typed), focus, operator selected (aria-pressed="true", inverted), disabled
-- **Display** — expression line, result; default, long result (wraps), error (plain-words message replacing the result)
+- **Display** — expression line, result; default, long result (stays on one line and never breaks mid-number: the font shrinks to fit the Display's width, using a container query and `--display-char-width`, with the result's length in `--result-chars`), long expression (one line; keeps its end, the latest input, visible behind a leading ellipsis; the text sits in a `dir="ltr"` span inside the right-to-left line), error (plain-words message replacing the result, on one line)
 - **Panel** — outlined container with hard shadow and an optional uppercase title
 - **Button** — primary (cyan), secondary, danger (red); default, hover (lift), pressed, focus, disabled, busy (`aria-busy`)
 - **TextField** — label, input, hint; default, hover, focus, invalid (error replaces hint), disabled
